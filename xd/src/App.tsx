@@ -1,5 +1,5 @@
 import krimice from "./vite.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 
 type Section = "uvod" | "aktuality" | "jidelnicek" | "kontakty";
@@ -15,7 +15,8 @@ const NEWS = [
     { date: "17. 2. 2027", title: "Informace pro rodiče", text: "Důležité zprávy přehledně na jednom místě." },
     { date: "17. 2. 2027", title: "Ze života školky", text: "Něco z naší každodenní školkové pohody." },
     { date: "17. 2. 2027", title: "Co nás čeká", text: "Programy pro vás a společné události." },
-    { date: "17. 2. 2027", title: "Závěr školního roku", text: "Přehled úspěchů a památných momentů." }
+    { date: "17. 2. 2027", title: "Závěr školního roku", text: "Přehled úspěchů a památných momentů." },
+    { date: "17. 2. 2027", title: "Letní tábor", text: "Přihlášky a informace o letním táboře." }
 ];
 
 const MENU = [
@@ -39,6 +40,15 @@ export default function App() {
 
     const visibleDays = [MENU[dayIndex % MENU.length], MENU[(dayIndex + 1) % MENU.length]];
 
+    useEffect(() => {
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setMenuOpen(false);
+        };
+
+        document.addEventListener("keydown", closeOnEscape);
+        return () => document.removeEventListener("keydown", closeOnEscape);
+    }, []);
+
     return (
         <div className="page">
             <header className="header" id="uvod">
@@ -53,14 +63,15 @@ export default function App() {
 
                 <button
                     className="burger"
-                    aria-label="Menu"
+                    aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"}
                     aria-expanded={menuOpen}
+                    aria-controls="main-navigation"
                     onClick={() => setMenuOpen((o) => !o)}
                 >
                     <span /><span /><span />
                 </button>
 
-                <nav className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Hlavní navigace">
+                <nav id="main-navigation" className={`nav ${menuOpen ? "nav--open" : ""}`} aria-label="Hlavní navigace">
                     {NAV.map((n) => (
                         <button
                             key={n.id}
@@ -116,7 +127,11 @@ export default function App() {
                             ))}
                         </div>
                         <div className="menu__actions">
-                            <button className="btn btn--blue btn--small   SomeLeft  "   onClick={() => setDayIndex((d) => d + 1)}>
+                            <button
+                                type="button"
+                                className="btn btn--blue btn--small"
+                                onClick={() => setDayIndex((d) => d + 1)}
+                            >
                                 Další dny
                             </button>
                             <a className="link-light" href="#jidelnicek">Jsme tu pro vás</a>
