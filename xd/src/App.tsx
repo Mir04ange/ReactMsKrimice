@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { HashRouter, useLocation, useNavigate } from "react-router-dom";
-import krimice from "./assets/ms-krimice-mark.svg";
+import krimice from "./assets/vite.png";
 import "./App.css";
 
 type Section =
