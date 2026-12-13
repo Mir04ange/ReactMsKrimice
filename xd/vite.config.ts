@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/ReactMsKrimice/',
+  // GitHub Pages serves from /ReactMsKrimice/, Netlify serves from the root
+  base: process.env.NETLIFY ? '/' : '/ReactMsKrimice/',
   server: {
     host: true
   },
