@@ -247,7 +247,6 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
 function ParentShortcuts({ go, desktop = false }: { go: (id: Section) => void; desktop?: boolean }) {
     return (
         <section className={`parent-shortcuts ${desktop ? "parent-shortcuts--desktop" : "parent-shortcuts--mobile"}`}>
-            <h2>Rychle pro rodiče</h2>
             <div className="parent-shortcuts__grid">
                 <button className="parent-shortcut parent-shortcut--classes" onClick={() => go("tridy")}>
                     <span className="parent-shortcut__mark" aria-hidden="true">B</span>
