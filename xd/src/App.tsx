@@ -97,9 +97,11 @@ const NEWS = [
 ];
 
 const MENU = [
-    { day: "Pondělí 18. 2.", items: ["Přesnídávka: chléb s pomazánkou, mléko", "Polévka: zeleninová", "Oběd: kuřecí řízek, brambor", "Svačina: ovoce, jogurt"] },
-    { day: "Úterý 19. 2.", items: ["Přesnídávka: rohlík s máslem, čaj", "Polévka: čočková", "Oběd: boloňské špagety", "Svačina: zelenina, tvaroh"] },
-    { day: "Středa 20. 2.", items: ["Přesnídávka: vánočka, kakao", "Polévka: bramborová", "Oběd: rizoto se sýrem", "Svačina: ovoce, müsli"] },
+    { day: "Pondělí 14. 12.", items: ["Přesnídávka: dalamánek, sýrová pomazánka, mléko", "Polévka: kuřecí vývar s nudlemi", "Oběd: krůtí na paprice, těstoviny", "Svačina: jablko, bílý jogurt"] },
+    { day: "Úterý 15. 12.", items: ["Přesnídávka: chléb s máslem a vejcem, čaj", "Polévka: zeleninová s kuskusem", "Oběd: pečená ryba, bramborová kaše", "Svačina: rohlík, pomazánka z červené řepy"] },
+    { day: "Středa 16. 12.", items: ["Přesnídávka: ovesná kaše s hruškou", "Polévka: rajská s rýží", "Oběd: hovězí maso, dušená mrkev, brambory", "Svačina: domácí perník, mléko"] },
+    { day: "Čtvrtek 17. 12.", items: ["Přesnídávka: chléb s tvarohovou pomazánkou", "Polévka: bramborová", "Oběd: zeleninové rizoto se sýrem", "Svačina: mandarinka, křehký chléb"] },
+    { day: "Pátek 18. 12.", items: ["Přesnídávka: vánočka, kakao", "Polévka: čočková", "Oběd: kuřecí plátek, šťouchané brambory", "Svačina: ovocný salát"] },
 ];
 
 function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
@@ -231,6 +233,31 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
     );
 }
 
+function ParentShortcuts({ go, desktop = false }: { go: (id: Section) => void; desktop?: boolean }) {
+    return (
+        <section className={`parent-shortcuts ${desktop ? "parent-shortcuts--desktop" : "parent-shortcuts--mobile"}`}>
+            <h2>Rychle pro rodiče</h2>
+            <div className="parent-shortcuts__grid">
+                <button className="parent-shortcut parent-shortcut--classes" onClick={() => go("tridy")}>
+                    <span className="parent-shortcut__mark" aria-hidden="true">B</span>
+                    <span><strong>Naše třídy</strong><small>Broučci · Včelky · Motýlci</small></span>
+                    <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
+                </button>
+                <a className="parent-shortcut parent-shortcut--absence" href="https://www.twigsee.com/" target="_blank" rel="noreferrer">
+                    <span className="parent-shortcut__mark" aria-hidden="true">✓</span>
+                    <span><strong>Omlouvání dětí</strong><small>Aplikace Twigsee</small></span>
+                    <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
+                </a>
+                <button className="parent-shortcut parent-shortcut--food" onClick={() => go("stravovani")}>
+                    <span className="parent-shortcut__mark" aria-hidden="true">♥</span>
+                    <span><strong>Stravování</strong><small>Jídelníček a informace</small></span>
+                    <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
+                </button>
+            </div>
+        </section>
+    );
+}
+
 function AppContent() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 800px)").matches);
@@ -245,7 +272,7 @@ function AppContent() {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const visibleDays = [MENU[dayIndex % MENU.length], MENU[(dayIndex + 1) % MENU.length]];
+    const visibleDays = MENU.slice(dayIndex, dayIndex + 2);
 
     useEffect(() => {
         const closeOnEscape = (event: KeyboardEvent) => {
@@ -335,31 +362,14 @@ function AppContent() {
                                 />
                                 <span>Naše školka a zahrada <span aria-hidden="true">↗</span></span>
                             </button>
-                            <div className="parent-shortcuts">
-                                <h2>Rychle pro rodiče</h2>
-                                <div className="parent-shortcuts__grid">
-                                    <button className="parent-shortcut parent-shortcut--classes" onClick={() => go("tridy")}>
-                                        <span className="parent-shortcut__mark" aria-hidden="true">B</span>
-                                        <span><strong>Naše třídy</strong><small>Broučci · Včelky · Motýlci</small></span>
-                                        <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
-                                    </button>
-                                    <a className="parent-shortcut parent-shortcut--absence" href="https://www.twigsee.com/" target="_blank" rel="noreferrer">
-                                        <span className="parent-shortcut__mark" aria-hidden="true">✓</span>
-                                        <span><strong>Omlouvání dětí</strong><small>Aplikace Twigsee</small></span>
-                                        <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
-                                    </a>
-                                    <button className="parent-shortcut parent-shortcut--food" onClick={() => go("stravovani")}>
-                                        <span className="parent-shortcut__mark" aria-hidden="true">♥</span>
-                                        <span><strong>Stravování</strong><small>Jídelníček a informace</small></span>
-                                        <span className="parent-shortcut__arrow" aria-hidden="true">↗</span>
-                                    </button>
-                                </div>
-                            </div>
+                            <ParentShortcuts go={go} />
                         </section>
 
+                        <ParentShortcuts go={go} desktop />
                         <div className="columns">
-                            <section className="col" id="aktuality">
-                                <div className="card news">
+                            <section className="col col--news" id="aktuality">
+                                <h2 className="title">Aktuality</h2>
+                                <div className="news">
                                     {NEWS.slice(0, 3).map((item) => (
                                         <a className="news__item" key={item.title} href={item.url} target="_blank" rel="noreferrer">
                                             <img className="news__image" src={item.image} alt={item.imageAlt} loading="lazy" />
@@ -376,7 +386,7 @@ function AppContent() {
                             </section>
 
                             <section className="col col--menu" id="jidelnicek">
-                                <p className="eyebrow eyebrow--light">Dobroty pro malá bříška</p>
+                                <p className="eyebrow eyebrow--light">Týdenní menu · 14.–18. prosince</p>
                                 <h2 className="title">
                                     <span className="title__desktop">Jídelní lístek</span>
                                     <span className="title__mobile">Co bude dobrého?</span>
@@ -385,12 +395,21 @@ function AppContent() {
                                     {visibleDays.map((d, i) => (
                                         <div key={d.day} className={`card menu__day ${i === 1 ? "menu__day--second" : ""}`}>
                                             <h3>{d.day}</h3>
-                                            <ul>{d.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                                            <ul>{d.items.map((it) => {
+                                                const separator = it.indexOf(":");
+                                                return (
+                                                    <li key={it}>
+                                                        <strong>{it.slice(0, separator)}</strong>
+                                                        <span>{it.slice(separator + 1).trim()}</span>
+                                                    </li>
+                                                );
+                                            })}</ul>
                                         </div>
                                     ))}
                                 </div>
                                 <div className="menu__actions">
-                                    <button type="button" className="btn btn--blue btn--small" onClick={() => setDayIndex((d) => d + 1)}>Další dny</button>
+                                    <button type="button" className="btn btn--blue btn--small" disabled={dayIndex === 0} onClick={() => setDayIndex((d) => Math.max(0, d - 1))}>← Předchozí dny</button>
+                                    <button type="button" className="btn btn--blue btn--small" disabled={dayIndex >= MENU.length - 2} onClick={() => setDayIndex((d) => Math.min(MENU.length - 2, d + 1))}>Další dny →</button>
                                     <button className="link-light" onClick={() => go("stravovani")}>Jsme tu pro vás</button>
                                 </div>
                             </section>
@@ -423,13 +442,34 @@ function AppContent() {
             </main>
 
             <footer className="footer">
-                <div className="footer__text">
-                    <strong>Těšíme se na každý společný den.</strong>
-                    <small>Otevřená školka • Plzeň</small>
+                <div className="footer__main">
+                    <div className="footer__intro">
+                        <span className="footer__mark" aria-hidden="true">✿</span>
+                        <span className="footer__eyebrow">Místo pro malé objevy</span>
+                        <h2>Rosteme spolu.</h2>
+                        <p>Mateřská škola Plzeň - Křimice</p>
+                    </div>
+                    <div className="footer__contact">
+                        <h3>Spojte se s námi</h3>
+                        <a href="tel:+420724723126"><span aria-hidden="true">☎</span><span>724 723 126</span></a>
+                        <a href="mailto:skola@mskrimice.plzen-edu.cz"><span aria-hidden="true">✉</span><span>skola@mskrimice.plzen-edu.cz</span></a>
+                        <p><span aria-hidden="true">⌖</span><span>Vochovská 25<br />Plzeň - Křimice</span></p>
+                    </div>
+                    <div className="footer__links">
+                        <h3>Rychlé odkazy</h3>
+                        <button onClick={() => go("tridy")}>Naše třídy <span aria-hidden="true">↗</span></button>
+                        <button onClick={() => go("aktuality")}>Aktuality <span aria-hidden="true">↗</span></button>
+                        <button onClick={() => go("kontakt")}>Kontakt <span aria-hidden="true">↗</span></button>
+                    </div>
+                    <a className="city" href="https://plzen.eu/" target="_blank" rel="noreferrer" aria-label="Oficiální web města Plzně">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_of_Pilsen.svg/1280px-Logo_of_Pilsen.svg.png" alt="Město Plzeň" loading="lazy" />
+                        <span>Oficiální web města</span>
+                        <span className="city__arrow" aria-hidden="true">↗</span>
+                    </a>
                 </div>
-                <div className="city" aria-label="Město Plzeň">
-                    <span className="city__mesto">Město</span>
-                    <span className="city__plzen">Plzeň</span>
+                <div className="footer__bottom">
+                    <span>Mateřská škola Plzeň - Křimice</span>
+                    <span>Bezpečné místo pro hru, přátelství a objevování.</span>
                 </div>
             </footer>
         </div>
