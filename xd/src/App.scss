@@ -37,7 +37,6 @@ $enter-duration: 560ms;
   color-scheme: light;
 }
 
-/* ---------- Reset a základ ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -125,7 +124,6 @@ button { font: inherit; cursor: pointer; }
   display: flex;
   gap: 8px;
   padding: 8px;
-  border: 2px solid var(--yellow);
   border-radius: 18px;
 }
 .pill {
