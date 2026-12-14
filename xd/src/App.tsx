@@ -132,7 +132,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
                         ["Motýlci", "Příprava na školu pomocí samostatnosti, komunikace a zvídavosti."]
                     ].map(([name, text], i) => (
                         <article className={`class-card class-card--${i + 1}`} key={name}>
-                            <h2>{name}</h2><p>{text}</p><button className="text-button" onClick={() => go("foto")}>Podívat se do třídy →</button>
+                            <h2>{name}</h2><p>{text}</p><button className="text-button" onClick={() => go("foto")}>Podívat se do třídy <span className="link-arrow" aria-hidden="true">→</span></button>
                         </article>
                     ))}
                 </div>
@@ -177,7 +177,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
                                 <time>{item.date}</time>
                                 <h2>{item.title}</h2>
                                 <p>{item.text}</p>
-                                <span className="news-page__read-more">Více informací <span aria-hidden="true">↗</span></span>
+                                <span className="news-page__read-more">Více informací <span className="link-arrow" aria-hidden="true">↗</span></span>
                             </div>
                         </a>
                     ))}
@@ -192,7 +192,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
                 <div className="subpage__heading"><p className="eyebrow">Pestrá a vyvážená strava</p><h1>Stravování</h1></div>
                 <div className="subpage__grid">
                     <article className="info-card"><span className="info-card__icon">●</span><h2>Co vaříme</h2><ul><li>Čerstvé ovoce a zelenina</li><li>Mléčné výrobky a cereální pečivo</li><li>Dostatek pitného režimu</li><li>Respektujeme dietní omezení</li></ul></article>
-                    <article className="info-card info-card--blue"><span className="info-card__icon">▣</span><h2>Užitečné informace</h2><p>Při potravinových alergiích a speciálních dietách řešíme individuální podmínky po dohodě s vedením školky a školní jídelny.</p><a href="https://mskrimice.plzen.eu/stravovani/" target="_blank" rel="noreferrer" className="text-button">Otevřít informace o stravování →</a></article>
+                    <article className="info-card info-card--blue"><span className="info-card__icon">▣</span><h2>Užitečné informace</h2><p>Při potravinových alergiích a speciálních dietách řešíme individuální podmínky po dohodě s vedením školky a školní jídelny.</p><a href="https://mskrimice.plzen.eu/stravovani/" target="_blank" rel="noreferrer" className="text-button">Otevřít informace o stravování <span className="link-arrow" aria-hidden="true">→</span></a></article>
                 </div>
             </section>
         );
@@ -398,7 +398,7 @@ function AppContent() {
                                     src="https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1513192.jpg"
                                     alt="Zahrada a budova Mateřské školy Plzeň - Křimice"
                                 />
-                                <span>Naše školka a zahrada <span aria-hidden="true">↗</span></span>
+                                <span>Naše školka a zahrada <span className="link-arrow" aria-hidden="true">↗</span></span>
                             </button>
                             <ParentShortcuts go={go} />
                         </section>
@@ -416,7 +416,7 @@ function AppContent() {
                                                 <time>{item.date}</time>
                                                 <h3>{item.title}</h3>
                                                 <p>{item.text}</p>
-                                                <span className="news__read-more">Více informací <span aria-hidden="true">↗</span></span>
+                                                <span className="news__read-more">Více informací <span className="link-arrow" aria-hidden="true">↗</span></span>
                                             </div>
                                         </a>
                                     ))}
@@ -468,9 +468,9 @@ function AppContent() {
                             <h2>Všechno po ruce</h2>
                             <p>Méně hledání, více času spolu.</p>
                             <ul>
-                                <li><button onClick={() => go("o-nas")}>Praktické informace <span>↗</span></button></li>
-                                <li><button onClick={() => go("aktuality")}>Dokumenty ke stažení <span>↗</span></button></li>
-                                <li><button onClick={() => go("kontakt")}>Kontakt na školku <span>↗</span></button></li>
+                                <li><button onClick={() => go("o-nas")}>Praktické informace <span className="link-arrow" aria-hidden="true">↗</span></button></li>
+                                <li><button onClick={() => go("aktuality")}>Dokumenty ke stažení <span className="link-arrow" aria-hidden="true">↗</span></button></li>
+                                <li><button onClick={() => go("kontakt")}>Kontakt na školku <span className="link-arrow" aria-hidden="true">↗</span></button></li>
                             </ul>
                         </section>
                     </>
@@ -495,9 +495,9 @@ function AppContent() {
                     </div>
                     <div className="footer__links">
                         <h3>Rychlé odkazy</h3>
-                        <button onClick={() => go("tridy")}>Naše třídy <span aria-hidden="true">↗</span></button>
-                        <button onClick={() => go("aktuality")}>Aktuality <span aria-hidden="true">↗</span></button>
-                        <button onClick={() => go("kontakt")}>Kontakt <span aria-hidden="true">↗</span></button>
+                        <button onClick={() => go("tridy")}>Naše třídy <span className="link-arrow" aria-hidden="true">↗</span></button>
+                        <button onClick={() => go("aktuality")}>Aktuality <span className="link-arrow" aria-hidden="true">↗</span></button>
+                        <button onClick={() => go("kontakt")}>Kontakt <span className="link-arrow" aria-hidden="true">↗</span></button>
                     </div>
                     <a className="city" href="https://plzen.eu/" target="_blank" rel="noreferrer" aria-label="Oficiální web města Plzně">
                         <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Logo_of_Pilsen.svg/1280px-Logo_of_Pilsen.svg.png" alt="Město Plzeň" loading="lazy" />
