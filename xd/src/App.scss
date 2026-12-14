@@ -174,14 +174,6 @@ button { font: inherit; cursor: pointer; }
 }
 .title__mobile { display: none; }
 
-.eyebrow {
-  font-size: 0.95rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.eyebrow--light { display: none; }
-
 /* Aktuality */
 .news { display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); }
 .news__item {
@@ -330,15 +322,6 @@ button { font: inherit; cursor: pointer; }
   color: var(--blue);
   font-size: 1.8rem;
 }
-.footer__eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--yellow);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 .footer__intro h2 { color: var(--white); font-size: clamp(1.7rem, 2.4vw, 2.5rem); line-height: 1; }
 .footer__intro p { margin-top: 12px; color: var(--white); font-size: var(--fs-small); }
 .footer__contact h3, .footer__links h3 {
@@ -486,7 +469,6 @@ button { font: inherit; cursor: pointer; }
     border-radius: var(--radius);
     padding: 24px 20px;
   }
-  .eyebrow--light { display: block; color: var(--yellow); margin-bottom: 4px; }
   .col--menu .title { color: var(--white); }
   .title__desktop { display: none; }
   .title__mobile { display: inline; }
@@ -528,7 +510,6 @@ button { font: inherit; cursor: pointer; }
     color: var(--blue-dark);
     font-size: 1.7rem;
   }
-  .home-mobile-intro__copy .eyebrow { color: var(--blue); font-size: 0.8rem; }
   .home-mobile-intro__copy h1 { margin-top: 3px; color: var(--blue-dark); font-size: clamp(1.35rem, 6vw, 1.75rem); line-height: 1.1; }
   .home-photo {
     position: relative;
@@ -661,7 +642,6 @@ button { font: inherit; cursor: pointer; }
     background: var(--blue);
     color: var(--white);
   }
-  .col--menu .eyebrow--light { display: block; color: var(--yellow); margin-bottom: 4px; }
   .col--menu .title { color: var(--white); }
   .col--menu .title__desktop { display: inline; }
   .col--menu .title__mobile { display: none; }

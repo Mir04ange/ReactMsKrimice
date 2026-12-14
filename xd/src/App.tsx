@@ -109,7 +109,6 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
         return (
             <section className="subpage">
                 <div className="subpage__heading">
-                    <p className="eyebrow">Mateřská škola Plzeň - Křimice</p>
                     <h1>O nás</h1>
                     <p>Jsme otevřená školka, která dětem nabízí bezpečné prostředí, čas na přirozené učení a mnoho možností k objevování.</p>
                 </div>
@@ -124,7 +123,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
     if (page === "tridy") {
         return (
             <section className="subpage">
-                <div className="subpage__heading"><p className="eyebrow">Věkově přirozené prostředí</p><h1>Naše třídy</h1></div>
+                <div className="subpage__heading"><h1>Naše třídy</h1></div>
                 <div className="subpage__grid subpage__grid--three">
                     {[
                         ["Broučci", "Klidné prostředí pro každodenní první objevy, pohyb a společné hry."],
@@ -143,7 +142,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
     if (page === "aktivity") {
         return (
             <section className="subpage">
-                <div className="subpage__heading"><p className="eyebrow">Den plný malých kroků</p><h1>Naše aktivity</h1></div>
+                <div className="subpage__heading"><h1>Naše aktivity</h1></div>
                 <div className="activity-list">
                     {[
                         ["01", "Tvoříme", "Hra a tvoření", "Výtvarka, modelování, pohádky a nápady vznikající z dětské představivosti."],
@@ -167,7 +166,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
     if (page === "aktuality") {
         return (
             <section className="subpage">
-                <div className="subpage__heading"><p className="eyebrow">Co je právě nové</p><h1>Aktuality</h1></div>
+                <div className="subpage__heading"><h1>Aktuality</h1></div>
                 <div className="news-page">
                     {NEWS.map((item) => (
                         <a className="news-page__item" key={item.title} href={item.url} target="_blank" rel="noreferrer">
@@ -189,7 +188,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
     if (page === "stravovani") {
         return (
             <section className="subpage">
-                <div className="subpage__heading"><p className="eyebrow">Pestrá a vyvážená strava</p><h1>Stravování</h1></div>
+                <div className="subpage__heading"><h1>Stravování</h1></div>
                 <div className="subpage__grid">
                     <article className="info-card"><span className="info-card__icon">●</span><h2>Co vaříme</h2><ul><li>Čerstvé ovoce a zelenina</li><li>Mléčné výrobky a cereální pečivo</li><li>Dostatek pitného režimu</li><li>Respektujeme dietní omezení</li></ul></article>
                     <article className="info-card info-card--blue"><span className="info-card__icon">▣</span><h2>Užitečné informace</h2><p>Při potravinových alergiích a speciálních dietách řešíme individuální podmínky po dohodě s vedením školky a školní jídelny.</p><a href="https://mskrimice.plzen.eu/stravovani/" target="_blank" rel="noreferrer" className="text-button">Otevřít informace o stravování <span className="link-arrow" aria-hidden="true">→</span></a></article>
@@ -209,7 +208,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
         ];
         return (
             <section className="subpage">
-                <div className="subpage__heading"><p className="eyebrow">Momentky ze školkového života</p><h1>Fotogalerie</h1></div>
+                <div className="subpage__heading"><h1>Fotogalerie</h1></div>
                 <div className="photo-grid">
                     {photos.map(([id, title]) => (
                         <a className="photo-card" href={`https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/${id}.jpg`} target="_blank" rel="noreferrer" key={id}>
@@ -224,7 +223,7 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
 
     return (
         <section className="subpage">
-            <div className="subpage__heading"><p className="eyebrow">Rádi vám poradíme</p><h1>Kontakt</h1></div>
+            <div className="subpage__heading"><h1>Kontakt</h1></div>
             <div className="subpage__grid contact-grid">
                 <article className="info-card">
                     <span className="info-card__icon">⌂</span>
@@ -389,8 +388,7 @@ function AppContent() {
                             <div className="home-mobile-intro__copy">
                                 <span className="home-mobile-intro__mark" aria-hidden="true">✿</span>
                                 <div>
-                                    <p className="eyebrow">Mateřská škola Plzeň - Křimice</p>
-                                    <h1>Každý den plný objevů</h1>
+                                                    <h1>Každý den plný objevů</h1>
                                 </div>
                             </div>
                             <button className="home-photo" onClick={() => go("foto")} aria-label="Prohlédnout fotografie ze školky">
@@ -424,7 +422,6 @@ function AppContent() {
                             </section>
 
                             <section className="col col--menu" id="jidelnicek">
-                                <p className="eyebrow eyebrow--light">Týdenní menu · 14.–18. prosince</p>
                                 <h2 className="title">
                                     <span className="title__desktop">Jídelní lístek</span>
                                     <span className="title__mobile">Co bude dobrého?</span>
@@ -454,7 +451,6 @@ function AppContent() {
                         </div>
 
                         <section className="about">
-                            <p className="eyebrow">Místo pro všechny děti</p>
                             <h2>Každý jsme jiný. Rosteme společně.</h2>
                             <p>Prostor pro zvídavost, hru i klidné tempo. Podporujeme se a vzájemně se respektujeme.</p>
                             <div className="chips">
@@ -483,7 +479,6 @@ function AppContent() {
                 <div className="footer__main">
                     <div className="footer__intro">
                         <span className="footer__mark" aria-hidden="true">✿</span>
-                        <span className="footer__eyebrow">Místo pro malé objevy</span>
                         <h2>Rosteme spolu.</h2>
                         <p>Mateřská škola Plzeň - Křimice</p>
                     </div>
