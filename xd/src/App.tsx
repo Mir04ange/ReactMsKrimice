@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { HashRouter, useLocation, useNavigate } from "react-router-dom";
 import krimice from "./assets/vite.png";
-import "./App.css";
+import "./App.scss";
 
 type Section =
     | "uvod"
@@ -146,12 +146,18 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
                 <div className="subpage__heading"><p className="eyebrow">Den plný malých kroků</p><h1>Naše aktivity</h1></div>
                 <div className="activity-list">
                     {[
-                        ["Hra a tvoření", "Výtvarka, modelování, pohádky a nápady vznikající z dětské představivosti."],
-                        ["Pohyb venku", "Chůze přírodou, hry na zahradě a poznávání okolního prostředí."],
-                        ["Hudba a tanec", "Rytmus, zpěv, poslech i společné taneční a hudební chvíle."],
-                        ["Společné projekty", "Tematické akce, tradiční svátky a aktivity napříč třídami."]
-                    ].map(([title, text]) => (
-                        <article className="activity-row" key={title}><h2>{title}</h2><p>{text}</p><span>↗</span></article>
+                        ["01", "Tvoříme", "Hra a tvoření", "Výtvarka, modelování, pohádky a nápady vznikající z dětské představivosti."],
+                        ["02", "Jsme v pohybu", "Pohyb venku", "Chůze přírodou, hry na zahradě a poznávání okolního prostředí."],
+                        ["03", "Objevujeme zvuky", "Hudba a tanec", "Rytmus, zpěv, poslech i společné taneční a hudební chvíle."],
+                        ["04", "Společně", "Společné projekty", "Tematické akce, tradiční svátky a aktivity napříč třídami."]
+                    ].map(([number, label, title, text]) => (
+                        <article className="activity-card" key={title}>
+                            <span className="activity-card__number">{number}</span>
+                            <p className="activity-card__label">{label}</p>
+                            <h2>{title}</h2>
+                            <p className="activity-card__text">{text}</p>
+                            <span className="activity-card__decoration" aria-hidden="true">✿</span>
+                        </article>
                     ))}
                 </div>
             </section>
@@ -164,11 +170,16 @@ function Subpage({ page, go }: { page: Section; go: (id: Section) => void }) {
                 <div className="subpage__heading"><p className="eyebrow">Co je právě nové</p><h1>Aktuality</h1></div>
                 <div className="news-page">
                     {NEWS.map((item) => (
-                        <article className="news-page__item" key={item.title}>
-                            <time>{item.date}</time>
-                            <h2>{item.title}</h2>
-                            <a href={item.url} target="_blank" rel="noreferrer" aria-label={`Otevřít aktualitu ${item.title}`}>↗</a>
-                        </article>
+                        <a className="news-page__item" key={item.title} href={item.url} target="_blank" rel="noreferrer">
+                            <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                            <div className="news-page__content">
+                                <span className="news__category">{item.category}</span>
+                                <time>{item.date}</time>
+                                <h2>{item.title}</h2>
+                                <p>{item.text}</p>
+                                <span className="news-page__read-more">Více informací <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </a>
                     ))}
                 </div>
             </section>
@@ -262,6 +273,7 @@ function AppContent() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 800px)").matches);
     const [dayIndex, setDayIndex] = useState(0);
+    const navRef = useRef<HTMLElement>(null);
     const location = useLocation();
     const navigate = useNavigate();
     const active = NAV.find((item) => item.id === location.pathname.replace(/^\//, ""))?.id ?? "uvod";
@@ -273,6 +285,32 @@ function AppContent() {
     };
 
     const visibleDays = MENU.slice(dayIndex, dayIndex + 2);
+
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav || isMobile) return;
+
+        const updatePillWidth = () => {
+            const pills = nav.querySelectorAll<HTMLButtonElement>(".pill");
+            const widestPill = Math.max(...Array.from(pills, (pill) => {
+                const range = document.createRange();
+                range.selectNodeContents(pill);
+                const style = window.getComputedStyle(pill);
+                return range.getBoundingClientRect().width
+                    + Number.parseFloat(style.paddingLeft)
+                    + Number.parseFloat(style.paddingRight)
+                    + Number.parseFloat(style.borderLeftWidth)
+                    + Number.parseFloat(style.borderRightWidth);
+            }));
+
+            if (Number.isFinite(widestPill)) nav.style.setProperty("--nav-pill-width", `${widestPill}px`);
+        };
+
+        updatePillWidth();
+        window.addEventListener("resize", updatePillWidth);
+        document.fonts.ready.then(updatePillWidth);
+        return () => window.removeEventListener("resize", updatePillWidth);
+    }, [isMobile]);
 
     useEffect(() => {
         const closeOnEscape = (event: KeyboardEvent) => {
@@ -320,6 +358,7 @@ function AppContent() {
                 </button>
 
                 <motion.nav
+                    ref={navRef}
                     id="main-navigation"
                     className={`nav ${menuOpen ? "nav--open" : ""}`}
                     aria-label="Hlavní navigace"
