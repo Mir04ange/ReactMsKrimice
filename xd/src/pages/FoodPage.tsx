@@ -1,5 +1,5 @@
 import PageSection from '../components/PageSection'
-
+import MenuSec from '../components/MenuSection'
 export default function FoodPage() {
   return (
     <PageSection title="Stravování">
@@ -23,6 +23,8 @@ export default function FoodPage() {
           </a>
         </article>
       </div>
+      <div className="MezeraNahoru"></div>
+      <MenuSec />
     </PageSection>
   )
 }
