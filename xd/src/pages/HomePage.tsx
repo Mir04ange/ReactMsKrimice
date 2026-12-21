@@ -1,4 +1,6 @@
 import NewsCard from '../components/NewsCard'
+import HomeScene from '../components/HomeScene'
+import HomeScrollCue from '../components/HomeScrollCue'
 import MenuSection from '../components/MenuSection'
 import ParentShortcuts from '../components/ParentShortcuts'
 import { NEWS } from '../data/siteContent'
@@ -7,18 +9,18 @@ import type { SectionNavigation } from '../types'
 export default function HomePage({ go }: { go: SectionNavigation }) {
   return (
     <>
-      <section className="home-mobile-intro" aria-label="Vítejte v naší školce">
-        <div className="home-mobile-intro__copy">
-          <span className="home-mobile-intro__mark" aria-hidden="true">✿</span>
-          <div><h1>Každý den plný objevů</h1></div>
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero__copy">
+          <span className="home-hero__eyebrow">Mateřská škola Plzeň–Křimice</span>
+          <h1 id="home-hero-title">Každý den plný objevů</h1>
+          <p>Bezpečné místo pro hru, kamarádství a malé i velké objevy.</p>
+          <button className="home-hero__button" onClick={() => go('o-nas')}>Poznejte naši školku</button>
         </div>
-        <button className="home-photo" onClick={() => go('foto')} aria-label="Prohlédnout fotografie ze školky">
-          <img
-            src="https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1513192.jpg"
-            alt="Zahrada a budova Mateřské školy Plzeň - Křimice"
-          />
-          <span>Naše školka a zahrada <span className="link-arrow" aria-hidden="true">↗</span></span>
-        </button>
+        <HomeScene go={go} />
+        <HomeScrollCue />
+      </section>
+
+      <section className="home-mobile-intro" aria-label="Vítejte v naší školce">
         <ParentShortcuts go={go} />
       </section>
 

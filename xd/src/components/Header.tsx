@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { useLocation } from 'react-router-dom'
 import krimice from '../assets/vite.png'
 import { NAV_ITEMS } from '../data/siteContent'
+import { useNavigationStore } from '../stores/navigationStore'
 import type { Section, SectionNavigation } from '../types'
 
 const navVariants = {
@@ -25,7 +26,9 @@ const navVariants = {
 }
 
 export default function Header({ go }: { go: SectionNavigation }) {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const menuOpen = useNavigationStore((state) => state.menuOpen)
+  const setMenuOpen = useNavigationStore((state) => state.setMenuOpen)
+  const toggleMenu = useNavigationStore((state) => state.toggleMenu)
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 800px)').matches)
   const navRef = useRef<HTMLElement>(null)
   const location = useLocation()
@@ -75,7 +78,7 @@ export default function Header({ go }: { go: SectionNavigation }) {
       window.removeEventListener('hashchange', closeOnNavigation)
       mobileQuery.removeEventListener('change', updateViewport)
     }
-  }, [])
+  }, [setMenuOpen])
 
   return (
     <header className="header" id="uvod">
@@ -89,7 +92,7 @@ export default function Header({ go }: { go: SectionNavigation }) {
         aria-label={menuOpen ? 'Zavřít menu' : 'Otevřít menu'}
         aria-expanded={menuOpen}
         aria-controls="main-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={toggleMenu}
       >
         <span /><span /><span />
       </button>

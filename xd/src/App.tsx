@@ -1,5 +1,7 @@
-import { useCallback } from 'react'
-import { HashRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useCallback, useLayoutEffect, useRef } from 'react'
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import AboutPage from './pages/AboutPage'
@@ -13,17 +15,56 @@ import PhotosPage from './pages/PhotosPage'
 import type { Section } from './types'
 import './App.scss'
 
+gsap.registerPlugin(ScrollTrigger)
+
 function AppLayout() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const mainRef = useRef<HTMLElement>(null)
+
   const go = useCallback((section: Section) => {
     navigate(`/${section}`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [navigate])
 
+  useLayoutEffect(() => {
+    if (!mainRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        mainRef.current,
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'opacity,transform,visibility' },
+      )
+
+      gsap.fromTo(
+        '.home-hero__copy > *',
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.12, ease: 'power3.out', delay: 0.15 },
+      )
+
+      gsap.utils.toArray<HTMLElement>('.columns, .about, .quick').forEach((section) => {
+        gsap.fromTo(
+          section,
+          { autoAlpha: 0, y: 36 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: section, start: 'top 88%', once: true },
+          },
+        )
+      })
+    }, mainRef)
+
+    return () => context.revert()
+  }, [location.pathname])
+
   return (
     <div className="page">
       <Header go={go} />
-      <main className="main">
+      <main className="main" ref={mainRef}>
         <Routes>
           <Route path="/" element={<HomePage go={go} />} />
           <Route path="/uvod" element={<HomePage go={go} />} />
@@ -31,7 +72,7 @@ function AppLayout() {
           <Route path="/tridy" element={<ClassesPage go={go} />} />
           <Route path="/aktivity" element={<ActivitiesPage />} />
           <Route path="/aktuality" element={<NewsPage />} />
-          <Route path="/stravovani" element={<FoodPage />} />
+          <Route path="/stravovani" element={<FoodPage go={go} />} />
           <Route path="/foto" element={<PhotosPage />} />
           <Route path="/kontakt" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/uvod" replace />} />

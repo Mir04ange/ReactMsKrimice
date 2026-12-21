@@ -1,6 +1,8 @@
 import PageSection from '../components/PageSection'
 import MenuSec from '../components/MenuSection'
-export default function FoodPage() {
+import type { SectionNavigation } from '../types'
+
+export default function FoodPage({ go }: { go: SectionNavigation }) {
   return (
     <PageSection title="Stravování">
       <div className="subpage__grid">
@@ -24,7 +26,7 @@ export default function FoodPage() {
         </article>
       </div>
       <div className="MezeraNahoru"></div>
-      <MenuSec />
+      <MenuSec go={go} />
     </PageSection>
   )
 }

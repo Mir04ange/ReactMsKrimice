@@ -1,0 +1,44 @@
+.home-scroll-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 18px;
+  right: 0;
+  left: 0;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin-inline: auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(11, 58, 107, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.52);
+  color: rgba(11, 58, 107, 0.72);
+  box-shadow: 0 4px 16px rgba(13, 47, 82, 0.08);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.86);
+    color: var(--blue);
+    box-shadow: 0 6px 20px rgba(13, 47, 82, 0.14);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-scroll-cue {
+    bottom: 14px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scroll-cue { transition: none; }
+}
