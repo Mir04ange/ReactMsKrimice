@@ -1,0 +1,75 @@
+export const NAV_ITEMS = [
+  { id: 'uvod', label: 'Úvod' },
+  { id: 'o-nas', label: 'O nás' },
+  { id: 'tridy', label: 'Naše třídy' },
+  { id: 'aktivity', label: 'Naše aktivity' },
+  { id: 'aktuality', label: 'Aktuality' },
+  { id: 'stravovani', label: 'Stravování' },
+  { id: 'foto', label: 'Foto' },
+  { id: 'kontakt', label: 'Kontakt' },
+] as const
+
+export const NEWS = [
+  {
+    date: '15. 6. 2026',
+    title: 'Informační schůzka pro rodiče nově příchozích dětí',
+    text: 'Informace pro rodiny připravující příchod dítěte do školky.',
+    image: 'https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/data/photo/49226/1528519.jpg',
+    imageAlt: 'Informační schůzka pro rodiče nově příchozích dětí',
+    category: 'Pro nové rodiny',
+    url: 'https://mskrimice.plzen.eu/aktuality/informacni-schuzka-pro-rodice-nove-prichozich-deti-v1/',
+  },
+  {
+    date: '1. 4. 2026',
+    title: 'Přijaté děti k předškolnímu vzdělávání 2026/2027',
+    text: 'Zveřejněn seznam přijatých dětí pro nový školní rok.',
+    image: 'https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1513192.jpg',
+    imageAlt: 'Zahrada mateřské školy v Křimicích',
+    category: 'Zápis a přijímání',
+    url: 'https://mskrimice.plzen.eu/aktuality/prijate-deti-k-predskolnimu-vzdelavani-2026-2027-v1/',
+  },
+  {
+    date: '5. 2. 2026',
+    title: 'Přijímací řízení',
+    text: 'Aktuální informace k přijímacímu řízení mateřské školy.',
+    image: 'https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1513194.jpg',
+    imageAlt: 'Budova mateřské školy v Křimicích',
+    category: 'Zápis a přijímání',
+    url: 'https://mskrimice.plzen.eu/aktuality/prijimaci-rizeni-materska-skola-plzen-krimice-v1/',
+  },
+  {
+    date: '11. 1. 2026',
+    title: 'Den otevřených dveří 2026',
+    text: 'Pozvánka k návštěvě naší mateřské školy.',
+    image: 'https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1513192.jpg',
+    imageAlt: 'Zahrada a budova mateřské školy',
+    category: 'Ze života školky',
+    url: 'https://mskrimice.plzen.eu/aktuality/den-otevrenych-dveri-2026/',
+  },
+  {
+    date: '21. 5. 2025',
+    title: 'Školní řád',
+    text: 'Školní řád Mateřské školy Plzeň - Křimice.',
+    image: 'https://s3.eu-central-1.amazonaws.com/tf-prod-mskrimice/migration/PhotoGallery/49224/Images/1514854.jpg',
+    imageAlt: 'Prostředí třídy v mateřské škole',
+    category: 'Dokumenty pro rodiče',
+    url: 'https://mskrimice.plzen.eu/aktuality/skolni-rad-2024-2025-v1/',
+  },
+]
+
+export const MENU = [
+  { day: 'Pondělí 14. 12.', items: ['Přesnídávka: dalamánek, sýrová pomazánka, mléko', 'Polévka: kuřecí vývar s nudlemi', 'Oběd: krůtí na paprice, těstoviny', 'Svačina: jablko, bílý jogurt'] },
+  { day: 'Úterý 15. 12.', items: ['Přesnídávka: chléb s máslem a vejcem, čaj', 'Polévka: zeleninová s kuskusem', 'Oběd: pečená ryba, bramborová kaše', 'Svačina: rohlík, pomazánka z červené řepy'] },
+  { day: 'Středa 16. 12.', items: ['Přesnídávka: ovesná kaše s hruškou', 'Polévka: rajská s rýží', 'Oběd: hovězí maso, dušená mrkev, brambory', 'Svačina: domácí perník, mléko'] },
+  { day: 'Čtvrtek 17. 12.', items: ['Přesnídávka: chléb s tvarohovou pomazánkou', 'Polévka: bramborová', 'Oběd: zeleninové rizoto se sýrem', 'Svačina: mandarinka, křehký chléb'] },
+  { day: 'Pátek 18. 12.', items: ['Přesnídávka: vánočka, kakao', 'Polévka: čočková', 'Oběd: kuřecí plátek, šťouchané brambory', 'Svačina: ovocný salát'] },
+]
+
+export const PHOTOS = [
+  ['1516363', 'Každý den vaříme speciality z písku'],
+  ['1514854', 'Obýváček u Broučků'],
+  ['1514860', 'Správné mytí rukou'],
+  ['1514857', 'Kapří umývárna'],
+  ['1524564', 'Hladoví ježci u Broučků'],
+  ['1528463', 'Komety a vánoční kapři'],
+] as const
