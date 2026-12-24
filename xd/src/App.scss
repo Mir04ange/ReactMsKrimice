@@ -166,32 +166,6 @@ button { font: inherit; cursor: pointer; }
   font-weight: 700;
 }
 .home-scene__arrow { color: var(--blue); font-size: 1.4rem; }
-.home-scene__motion-button {
-  position: absolute;
-  z-index: 3;
-  top: 8px;
-  right: 8px;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--blue-dark);
-  box-shadow: 0 4px 12px rgba(13, 47, 82, 0.16);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.home-scene__motion-error {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 3;
-  max-width: 220px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--blue-dark);
-  font-size: 0.85rem;
-}
 
 .card {
   background: var(--white);
@@ -544,8 +518,6 @@ button { font: inherit; cursor: pointer; }
   .home-scene__card img { height: 100%; border-radius: inherit; object-position: center 52%; }
   .home-scene__caption { right: 16px; bottom: 12px; left: 16px; color: var(--white); font-size: 1rem; }
   .home-scene__arrow { color: var(--white); }
-  .home-scene__motion-button { top: 10px; right: 10px; padding: 7px 10px; font-size: 0.85rem; }
-  .home-scene__motion-error { right: 10px; bottom: 10px; }
   .header { top: 6px; flex-wrap: nowrap; gap: 12px; }
   .brand { flex: 1 1 auto; min-width: 0; }
   .brand__text { min-width: 0; }
