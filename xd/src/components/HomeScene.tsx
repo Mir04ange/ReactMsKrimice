@@ -146,7 +146,7 @@ export default function HomeScene({ go }: { go: SectionNavigation }) {
         onPointerMove={tiltCard}
         onPointerLeave={resetCard}
         onClick={() => go('foto')}
-        aria-label="Prohlédnout fotografie mateřské školy v Křimicích"
+        aria-label="Naše školka – prohlédnout fotografie mateřské školy v Křimicích"
       >
         <img src={schoolPhoto} alt="Budova Mateřské školy Plzeň–Křimice" />
         <span className="home-scene__caption">

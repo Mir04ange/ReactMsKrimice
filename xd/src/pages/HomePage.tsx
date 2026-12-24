@@ -11,9 +11,10 @@ export default function HomePage({ go }: { go: SectionNavigation }) {
     <>
       <section className="home-hero" aria-labelledby="home-hero-title">
         <div className="home-hero__copy">
-          <span className="home-hero__eyebrow">Mateřská škola Plzeň–Křimice</span>
+
           <h1 id="home-hero-title">Každý den plný objevů</h1>
-          <p>Bezpečné místo pro hru, kamarádství a malé i velké objevy.</p>
+
+          <p style={{ color: 'white' }}>Bezpečné místo pro hru, kamarádství a malé i velké objevy.</p>
           <button className="home-hero__button" onClick={() => go('o-nas')}>Poznejte naši školku</button>
         </div>
         <HomeScene go={go} />

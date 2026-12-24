@@ -12,6 +12,7 @@ import FoodPage from './pages/FoodPage'
 import HomePage from './pages/HomePage'
 import NewsPage from './pages/NewsPage'
 import PhotosPage from './pages/PhotosPage'
+import SeasonalSnowfall from './components/SeasonalSnowfall'
 import type { Section } from './types'
 import './App.scss'
 
@@ -63,6 +64,7 @@ function AppLayout() {
 
   return (
     <div className="page">
+      <SeasonalSnowfall />
       <Header go={go} />
       <main className="main" ref={mainRef}>
         <Routes>

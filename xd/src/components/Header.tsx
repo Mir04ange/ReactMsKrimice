@@ -1,29 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
 import { useLocation } from 'react-router-dom'
 import krimice from '../assets/vite.png'
 import { NAV_ITEMS } from '../data/siteContent'
 import { useNavigationStore } from '../stores/navigationStore'
 import type { Section, SectionNavigation } from '../types'
-
-const navVariants = {
-  closed: {
-    height: 0,
-    opacity: 0,
-    transition: { height: { duration: 0.3 }, opacity: { duration: 0.15 } },
-    transitionEnd: { visibility: 'hidden' as const },
-  },
-  open: {
-    height: 'auto',
-    opacity: 1,
-    visibility: 'visible' as const,
-    transition: {
-      height: { duration: 0.3 },
-      opacity: { duration: 0.2, delay: 0.25 },
-    },
-  },
-  desktop: { height: 'auto', opacity: 1, visibility: 'visible' as const },
-}
 
 export default function Header({ go }: { go: SectionNavigation }) {
   const menuOpen = useNavigationStore((state) => state.menuOpen)
@@ -97,31 +77,23 @@ export default function Header({ go }: { go: SectionNavigation }) {
         <span /><span /><span />
       </button>
 
-      <motion.nav
+      <nav
         ref={navRef}
         id="main-navigation"
-        className={`nav ${menuOpen ? 'nav--open' : ''}`}
+        className={`nav ${isMobile ? (menuOpen ? 'nav--open' : 'nav--closed') : ''}`}
         aria-label="Hlavní navigace"
-        initial={false}
-        animate={isMobile ? (menuOpen ? 'open' : 'closed') : 'desktop'}
-        variants={navVariants}
       >
-        {NAV_ITEMS.map((item, index) => (
-          <motion.button
+        {NAV_ITEMS.map((item) => (
+          <button
             key={item.id}
             className={`pill ${active === item.id ? 'pill--active' : ''}`}
             aria-current={active === item.id ? 'page' : undefined}
-            animate={isMobile
-              ? menuOpen
-                ? { opacity: 1, x: 0, transition: { duration: 0.2, delay: 0.34 + index * 0.04 } }
-                : { opacity: 0, x: -18, transition: { duration: 0.15 } }
-              : { opacity: 1, x: 0 }}
             onClick={() => { setMenuOpen(false); go(item.id) }}
           >
             {item.label}
-          </motion.button>
+          </button>
         ))}
-      </motion.nav>
+      </nav>
     </header>
   )
 }

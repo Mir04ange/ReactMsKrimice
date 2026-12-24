@@ -4,7 +4,6 @@ export default function AboutPage() {
   return (
     <PageSection
       title="O nás"
-      description="Jsme otevřená školka, která dětem nabízí bezpečné prostředí, čas na přirozené učení a mnoho možností k objevování."
     >
       <div className="subpage__grid">
         <article className="info-card">
