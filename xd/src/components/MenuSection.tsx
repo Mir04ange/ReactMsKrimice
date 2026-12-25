@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { gsap } from 'gsap'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { MENU_NOTE, SCHOOL } from '../data/siteContent'
 import { useMenu } from '../hooks/useMenu'
 import type { SectionNavigation } from '../types'
 
@@ -36,6 +37,10 @@ export default function MenuSection({ go }: { go: SectionNavigation }) {
         <span className="title__desktop">Jídelní lístek</span>
         <span className="title__mobile">Co bude dobrého?</span>
       </h2>
+      <p className="menu__note">
+        {MENU_NOTE}{' '}
+        <a href={SCHOOL.twigsee} target="_blank" rel="noreferrer">Otevřít Twigsee</a>
+      </p>
       <div className="menu" ref={menuRef}>
         {isPending && <p role="status">Načítáme jídelní lístek…</p>}
         {error && <p role="alert">Jídelní lístek se nepodařilo načíst: {error.message}</p>}

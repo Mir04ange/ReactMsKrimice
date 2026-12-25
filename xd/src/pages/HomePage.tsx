@@ -3,6 +3,7 @@ import HomeScene from '../components/HomeScene'
 import HomeScrollCue from '../components/HomeScrollCue'
 import MenuSection from '../components/MenuSection'
 import ParentShortcuts from '../components/ParentShortcuts'
+import QuickLinks from '../components/QuickLinks'
 import { NEWS } from '../data/siteContent'
 import type { SectionNavigation } from '../types'
 
@@ -14,7 +15,7 @@ export default function HomePage({ go }: { go: SectionNavigation }) {
 
           <h1 id="home-hero-title">Každý den plný objevů</h1>
 
-          <p style={{ color: 'white' }}>Bezpečné místo pro hru, kamarádství a malé i velké objevy.</p>
+          <p>Bezpečné místo pro hru, kamarádství a malé i velké objevy.</p>
           <button className="home-hero__button" onClick={() => go('o-nas')}>Poznejte naši školku</button>
         </div>
         <HomeScene go={go} />
@@ -46,15 +47,7 @@ export default function HomePage({ go }: { go: SectionNavigation }) {
         </div>
       </section>
 
-      <section className="quick" id="kontakty">
-        <h2>Všechno po ruce</h2>
-        <p>Méně hledání, více času spolu.</p>
-        <ul>
-          <li><button onClick={() => go('o-nas')}>Praktické informace <span className="link-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button onClick={() => go('aktuality')}>Dokumenty ke stažení <span className="link-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button onClick={() => go('kontakt')}>Kontakt na školku <span className="link-arrow" aria-hidden="true">↗</span></button></li>
-        </ul>
-      </section>
+      <QuickLinks go={go} />
     </>
   )
 }

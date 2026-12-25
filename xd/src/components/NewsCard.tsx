@@ -26,7 +26,7 @@ export default function NewsCard({
       target="_blank"
       rel="noreferrer"
     >
-      <img className={page ? undefined : 'news__image'} src={item.image} alt={item.imageAlt} loading="lazy" />
+      <img className={page ? undefined : 'news__image'} src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
       <div className={page ? 'news-page__content' : 'news__content'}>
         <span className="news__category">{item.category}</span>
         <time>{item.date}</time>

@@ -1,3 +1,32 @@
+export const SCHOOL = {
+  name: 'Mateřská škola Plzeň - Křimice',
+  street: 'Vochovská 428/25',
+  city: 'Plzeň 5 - Křimice',
+  zip: '322 00',
+  hours: '6:00–16:30',
+  phone: '724 723 126',
+  phoneHref: 'tel:+420724723126',
+  landline: '377 822 268',
+  landlineHref: 'tel:+420377822268',
+  email: 'skola@mskrimice.plzen-edu.cz',
+  director: 'Marta Mauleová',
+  directorPhone: '724 093 614',
+  directorEmail: 'mauleovama@mskrimice.plzen-edu.cz',
+  kitchenLead: 'Lucia Kučerková',
+  kitchenEmail: 'kucerkovalu@mskrimice.plzen-edu.cz',
+  kitchenHours: 'pondělí až čtvrtek, 7:30–13:00',
+  dataBox: 'ra52d6',
+  program: 'Čtyři roční období, více stromy napoví',
+  mapUrl: 'https://mapy.cz/zakladni?q=Vochovsk%C3%A1%20428%2F25%2C%20Plze%C5%88',
+  twigsee: 'https://app.twigsee.com',
+  documents: [
+    { label: 'Školní řád', href: 'https://mskrimice.plzen.eu/aktuality/skolni-rad-2024-2025-v1/' },
+    { label: 'Řád školní jídelny', href: 'https://mskrimice.plzen.eu/stravovani/rad-skolni-jidelny/' },
+    { label: 'Povinně zveřejňované informace', href: 'https://mskrimice.plzen.eu/aktuality/povinne-zverejnovane-informace/' },
+    { label: 'Informace o stravování', href: 'https://mskrimice.plzen.eu/stravovani/' },
+  ],
+} as const
+
 export const NAV_ITEMS = [
   { id: 'uvod', label: 'Úvod' },
   { id: 'o-nas', label: 'O nás' },
@@ -56,6 +85,8 @@ export const NEWS = [
     url: 'https://mskrimice.plzen.eu/aktuality/skolni-rad-2024-2025-v1/',
   },
 ]
+
+export const MENU_NOTE = 'Ukázka jídelníčku z 14.–18. 12. Aktuální jídelní lístek je v aplikaci Twigsee.'
 
 export const MENU = [
   { day: 'Pondělí 14. 12.', items: ['Přesnídávka: dalamánek, sýrová pomazánka, mléko', 'Polévka: kuřecí vývar s nudlemi', 'Oběd: krůtí na paprice, těstoviny', 'Svačina: jablko, bílý jogurt'] },

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import krimice from '../assets/vite.png'
+import krimice from '../assets/logo.webp'
 import { NAV_ITEMS } from '../data/siteContent'
 import { useNavigationStore } from '../stores/navigationStore'
 import type { Section, SectionNavigation } from '../types'
@@ -63,7 +63,7 @@ export default function Header({ go }: { go: SectionNavigation }) {
   return (
     <header className="header" id="uvod">
       <a className="brand" href="#/uvod" onClick={(event) => { event.preventDefault(); go('uvod') }}>
-        <img className="brand__logo" src={krimice} alt="" />
+        <img className="brand__logo" src={krimice} alt="" width={640} height={482} decoding="async" />
         <span className="brand__text"><strong>MŠ Křimice</strong></span>
       </a>
 

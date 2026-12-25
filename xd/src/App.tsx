@@ -1,20 +1,21 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useCallback, useLayoutEffect, useRef } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Footer from './components/Footer'
 import Header from './components/Header'
-import AboutPage from './pages/AboutPage'
-import ActivitiesPage from './pages/ActivitiesPage'
-import ClassesPage from './pages/ClassesPage'
-import ContactPage from './pages/ContactPage'
-import FoodPage from './pages/FoodPage'
 import HomePage from './pages/HomePage'
-import NewsPage from './pages/NewsPage'
-import PhotosPage from './pages/PhotosPage'
-import SeasonalSnowfall from './components/SeasonalSnowfall'
 import type { Section } from './types'
 import './App.scss'
+
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const ActivitiesPage = lazy(() => import('./pages/ActivitiesPage'))
+const ClassesPage = lazy(() => import('./pages/ClassesPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const FoodPage = lazy(() => import('./pages/FoodPage'))
+const NewsPage = lazy(() => import('./pages/NewsPage'))
+const PhotosPage = lazy(() => import('./pages/PhotosPage'))
+const SeasonalSnowfall = lazy(() => import('./components/SeasonalSnowfall'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,21 +65,25 @@ function AppLayout() {
 
   return (
     <div className="page">
-      <SeasonalSnowfall />
+      <Suspense fallback={null}>
+        <SeasonalSnowfall />
+      </Suspense>
       <Header go={go} />
       <main className="main" ref={mainRef}>
-        <Routes>
-          <Route path="/" element={<HomePage go={go} />} />
-          <Route path="/uvod" element={<HomePage go={go} />} />
-          <Route path="/o-nas" element={<AboutPage />} />
-          <Route path="/tridy" element={<ClassesPage go={go} />} />
-          <Route path="/aktivity" element={<ActivitiesPage />} />
-          <Route path="/aktuality" element={<NewsPage />} />
-          <Route path="/stravovani" element={<FoodPage go={go} />} />
-          <Route path="/foto" element={<PhotosPage />} />
-          <Route path="/kontakt" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/uvod" replace />} />
-        </Routes>
+        <Suspense fallback={<div className="route-fallback" aria-hidden="true" />}>
+          <Routes>
+            <Route path="/" element={<HomePage go={go} />} />
+            <Route path="/uvod" element={<HomePage go={go} />} />
+            <Route path="/o-nas" element={<AboutPage />} />
+            <Route path="/tridy" element={<ClassesPage go={go} />} />
+            <Route path="/aktivity" element={<ActivitiesPage />} />
+            <Route path="/aktuality" element={<NewsPage />} />
+            <Route path="/stravovani" element={<FoodPage go={go} />} />
+            <Route path="/foto" element={<PhotosPage />} />
+            <Route path="/kontakt" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/uvod" replace />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer go={go} />
     </div>

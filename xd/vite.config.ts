@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,jpg,jpeg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff,woff2,jpg,jpeg,png,webp}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/s3\.eu-central-1\.amazonaws\.com\/.*/i,

@@ -9,7 +9,7 @@ const classes = [
 
 export default function ClassesPage({ go }: { go: SectionNavigation }) {
   return (
-    <PageSection title="Naše třídy">
+    <PageSection title="Naše třídy" description="Třídy Broučci, Včelky a Motýlci. Fotky z tříd jsou ve fotogalerii.">
       <div className="subpage__grid subpage__grid--three">
         {classes.map(([icon, name, text], index) => (
           <article className={`class-card class-card--${index + 1}`} key={name}>

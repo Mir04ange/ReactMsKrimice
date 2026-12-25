@@ -135,7 +135,7 @@ export default function HomeScene({ go }: { go: SectionNavigation }) {
         onClick={handleClick}
         aria-label="Naše školka – prohlédnout fotografie mateřské školy v Křimicích"
       >
-        <img src={schoolPhoto} alt="Budova Mateřské školy Plzeň–Křimice" />
+        <img src={schoolPhoto} alt="Budova Mateřské školy Plzeň–Křimice" width={640} height={428} decoding="async" fetchPriority="high" />
         <span className="home-scene__caption">
           <span>Naše školka</span>
           <span className="home-scene__arrow" aria-hidden="true">↗</span>

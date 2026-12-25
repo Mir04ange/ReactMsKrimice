@@ -1,15 +1,15 @@
 import PageSection from '../components/PageSection'
 
 const activities = [
-  ['01', 'Tvoříme', 'Hra a tvoření', 'Výtvarka, modelování, pohádky a nápady vznikající z dětské představivosti.'],
-  ['02', 'Jsme v pohybu', 'Pohyb venku', 'Chůze přírodou, hry na zahradě a poznávání okolního prostředí.'],
-  ['03', 'Objevujeme zvuky', 'Hudba a tanec', 'Rytmus, zpěv, poslech i společné taneční a hudební chvíle.'],
-  ['04', 'Společně', 'Společné projekty', 'Tematické akce, tradiční svátky a aktivity napříč třídami.'],
+  ['01', 'Pohyb', 'Plavání, bruslení a jóga', 'Plavecký výcvik v bazénu SK Radbuza, bruslení na ICE Aréně, in-line bruslení a hravá jóga.'],
+  ['02', 'Hudba a jazyk', 'Angličtina a flétna', 'Hravá angličtina, hra na zobcovou flétnu a kurzy v ZUŠ Zámeček.'],
+  ['03', 'Péče a výlety', 'Logopedie, divadlo a výlety', 'Logopedická prevence, představení v divadle Alfa, exkurze, výlety a návštěvy solné jeskyně.'],
+  ['04', 'Společně s rodiči', 'Slavnosti a zahrada', 'Stezky, slavnosti, společné zahradničení a táboráky během roku.'],
 ]
 
 export default function ActivitiesPage() {
   return (
-    <PageSection title="Naše aktivity">
+    <PageSection title="Naše aktivity" description="Kromě běžného dne ve třídě mají děti během roku i tyto aktivity.">
       <div className="activity-list">
         {activities.map(([number, label, title, text]) => (
           <article className="activity-card" key={title}>
